@@ -1,0 +1,8 @@
+{
+  "best_model": "Lasso",
+  "best_params": {
+    "scaler_type": "standard",
+    "alpha": 0.0042344790627896894,
+    "poly_degree": 1
+  }
+}
