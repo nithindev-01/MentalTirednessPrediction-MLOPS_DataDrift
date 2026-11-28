@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+myenv/
+venv/
+.pytest_cache/
+
+# MLflow local tracking store (can be retained locally)
+mlruns/
+mlflow.db
+
+# DVC cache is local; DVC pointer files remain versioned
+.dvc/cache/
+.dvc/tmp/
+
+# Generated intermediate files
+data/ingested/
+data/interim/
+
+# Editor
+.vscode/
+.DS_Store
+
+# Raw data is versioned by DVC; keep the .dvc pointer in Git
+/data/raw/mental_tiredness.csv

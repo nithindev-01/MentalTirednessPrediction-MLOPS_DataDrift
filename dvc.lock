@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/mental_tiredness.csv
+      hash: md5
+      md5: d7355dae2519e4751c8e2fa523493c8f
+      size: 1348698
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: f15e319421ebb12c049eb47bd7e4f26a
+      size: 1634
+    params:
+      params.yaml:
+        data.raw_path: data/raw/mental_tiredness.csv
+    outs:
+    - path: data/ingested/mental_tiredness.csv
+      hash: md5
+      md5: bbd364179a3c2b24c3cc014571788b81
+      size: 1377512
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/mental_tiredness.csv
+      hash: md5
+      md5: bbd364179a3c2b24c3cc014571788b81
+      size: 1377512
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 3552c44dc7c4d3505c66a6dc56997205
+      size: 1418
+    params:
+      params.yaml:
+        preprocessing.random_state: 42
+        preprocessing.test_size: 0.2
+    outs:
+    - path: data/interim/test_split.csv
+      hash: md5
+      md5: d9abc168761942f3936d659419b05241
+      size: 275580
+    - path: data/interim/train_split.csv
+      hash: md5
+      md5: 9119203d67644febf25251324408a921
+      size: 1102218
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/interim/test_split.csv
+      hash: md5
+      md5: d9abc168761942f3936d659419b05241
+      size: 275580
+    - path: data/interim/train_split.csv
+      hash: md5
+      md5: 9119203d67644febf25251324408a921
+      size: 1102218
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: b92a968d89edbbc3afb230dda6416acb
+      size: 1511
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f5d854ad3e4ca2b09841ca9dfa265954
+      size: 339914
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2fe109dbc9f1eefa634e2be4606b8133
+      size: 1358019
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f5d854ad3e4ca2b09841ca9dfa265954
+      size: 339914
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2fe109dbc9f1eefa634e2be4606b8133
+      size: 1358019
+    - path: src/model_building.py
+      hash: md5
+      md5: 4532bc3d283bc8371cc760c3c5162502
+      size: 18282
+    params:
+      params.yaml:
+        train.cv_folds: 5
+        train.n_trials: 20
+        train.random_state: 42
+    outs:
+    - path: models/best_model_info.json
+      hash: md5
+      md5: b08bdb1859557c9097df75f41ef5cc50
+      size: 146
+    - path: models/leaderboard.csv
+      hash: md5
+      md5: 19f9b5d04757d9bc80b09edbc8e9f470
+      size: 4374
+    - path: models/model.pkl
+      hash: md5
+      md5: 872aeb4eeff301856c469064806c0794
+      size: 6017

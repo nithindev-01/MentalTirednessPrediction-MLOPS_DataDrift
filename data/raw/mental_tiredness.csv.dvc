@@ -1,0 +1,5 @@
+outs:
+- md5: d7355dae2519e4751c8e2fa523493c8f
+  size: 1348698
+  path: mental_tiredness.csv
+  hash: md5
